@@ -1,3 +1,4 @@
+import { enhanceSearchableSelect, refreshSearchableSelect } from './searchable-select.js';
 import { icon } from './icons.js';
 import { mapPoint } from './regions.js';
 import { official, careerOf, languageOf, selectionOf, skdThreshold, allowanceOf } from './analysis.js';
@@ -69,6 +70,7 @@ function options(element, values, any, preferred = '') {
     element.add(new Option(name, name));
   }
   element.value = [...element.options].some(option => option.value === preferred) ? preferred : '';
+  refreshSearchableSelect(element);
 }
 
 function cityOptions(preferred = '') {
@@ -100,6 +102,11 @@ function applyFilters(profile) {
   }
   $('#search').value = profile.search || '';
   $('#sort').value = Object.hasOwn(sorts, profile.sort) ? profile.sort : 'quota';
+  refreshFormDropdowns();
+}
+
+function refreshFormDropdowns() {
+  document.querySelectorAll('#filters select, #sort').forEach(refreshSearchableSelect);
 }
 
 function updateProfileButtons(status = '') {
@@ -130,6 +137,7 @@ function renderRegions() {
   }).join('');
   function selectRegion(name) {
     $('#provinsi').value = name;
+    refreshSearchableSelect($('#provinsi'));
     cityOptions();
     renderResults();
   }
@@ -313,6 +321,7 @@ function renderStats() {
     $('#snapshot').addEventListener('change',renderStats);
     $('#stats-sort').addEventListener('change',renderStats);
     $('#stats-search').addEventListener('input',renderStats);
+    view.querySelectorAll('select').forEach(enhanceSearchableSelect);
   }
   const snapshot = snapshots[Number($('#snapshot').value)];
   const seats = new Map();
@@ -431,6 +440,7 @@ async function initialize() {
   selected = new Set(saved('ilkom-compare',[]).filter(id => byId.has(id)).slice(0,4));
   const profile = saved('ilkom-filters',{jalur:'UMUM'});
   applyFilters(profile);
+  document.querySelectorAll('#filters select, #sort').forEach(enhanceSearchableSelect);
   renderRegions();
   updateProfileButtons();
   $('#save-profile').addEventListener('click', () => {
@@ -458,6 +468,7 @@ async function initialize() {
     $('#search').value = '';
     $('#sort').value = 'quota';
     cityOptions();
+    refreshFormDropdowns();
     renderResults();
   }));
   $('#search').addEventListener('input',() => renderResults());

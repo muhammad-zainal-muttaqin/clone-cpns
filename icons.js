@@ -23,6 +23,7 @@ const paths = {
   screen:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
   angle:'<path d="m9 5 7 7-7 7"/>',
+  chevron:'<path d="m6 9 6 6 6-6"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
   download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
