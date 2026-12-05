@@ -1,4 +1,4 @@
-import { icon } from './icons.js';
+import { icon } from './icons.js?v=filter-search-2';
 
 const controls = new WeakMap();
 const menuKeys = ['ArrowDown', 'ArrowUp', 'Enter', 'Escape'];
@@ -20,14 +20,18 @@ export function enhanceSearchableSelect(select) {
   const wrapper = document.createElement('div');
   wrapper.className = field.className;
   wrapper.innerHTML = `
-    <label class="dropdown-label" for="${id}-query"></label>
+    <div id="${id}-label" class="dropdown-label"></div>
     <div class="dropdown">
-      <div class="dropdown-input">
-        <input id="${id}-query" type="text" role="combobox" aria-autocomplete="list"
-          aria-expanded="false" aria-controls="${id}-options" autocomplete="off" spellcheck="false">
-        <span class="dropdown-chevron">${icon('chevron')}</span>
-      </div>
-      <div class="dropdown-panel" hidden>
+      <button type="button" class="dropdown-trigger" aria-haspopup="listbox" aria-expanded="false"
+        aria-controls="${id}-panel" aria-labelledby="${id}-label ${id}-value">
+        <span id="${id}-value"></span>${icon('chevron')}
+      </button>
+      <div id="${id}-panel" class="dropdown-panel" hidden>
+        <label class="dropdown-input">
+          ${icon('search')}
+          <input id="${id}-query" type="search" role="combobox" aria-autocomplete="list"
+            aria-expanded="false" aria-controls="${id}-options" autocomplete="off" spellcheck="false">
+        </label>
         <ul id="${id}-options" class="dropdown-options" role="listbox" aria-label="Pilihan"></ul>
         <p class="dropdown-empty" role="status" hidden>Pilihan tidak ditemukan.</p>
       </div>
@@ -38,10 +42,15 @@ export function enhanceSearchableSelect(select) {
   select.hidden = true;
 
   const dropdown = wrapper.querySelector('.dropdown');
+  const trigger = wrapper.querySelector('.dropdown-trigger');
+  const display = trigger.querySelector('span');
   const input = wrapper.querySelector('input');
   const panel = wrapper.querySelector('.dropdown-panel');
   const list = wrapper.querySelector('.dropdown-options');
   const empty = wrapper.querySelector('.dropdown-empty');
+  const searchLabel = `Cari ${labelText.toLocaleLowerCase('id-ID')}`;
+  input.placeholder = searchLabel;
+  input.setAttribute('aria-label', searchLabel);
   list.setAttribute('aria-label', labelText);
   let shown = [];
   let active = -1;
@@ -73,7 +82,7 @@ export function enhanceSearchableSelect(select) {
     const opensUp = below < 220 && above > below;
     dropdown.dataset.direction = opensUp ? 'up' : 'down';
     dropdown.dataset.align = rect.left + panel.offsetWidth > window.innerWidth - 8 ? 'end' : 'start';
-    list.style.maxHeight = `${Math.max(80, Math.min(256, (opensUp ? above : below) - 24))}px`;
+    list.style.maxHeight = `${Math.max(80, Math.min(256, (opensUp ? above : below) - 62))}px`;
   }
 
   function render(query) {
@@ -100,22 +109,22 @@ export function enhanceSearchableSelect(select) {
     list.scrollTop = 0;
   }
 
-  function close() {
+  function close(restoreFocus = false) {
     panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
-    input.value = select.selectedOptions[0]?.text ?? '';
-    input.placeholder = 'Pilih opsi';
-    if (document.activeElement === input) input.select();
+    display.textContent = select.selectedOptions[0]?.text ?? 'Pilih opsi';
+    if (restoreFocus) trigger.focus({preventScroll:true});
   }
 
   function open() {
-    if (!panel.hidden || input.disabled) return;
     panel.hidden = false;
-    input.value = '';
-    input.placeholder = 'Ketik untuk mencari';
+    trigger.setAttribute('aria-expanded', 'true');
     input.setAttribute('aria-expanded', 'true');
+    input.value = '';
     render('');
+    input.focus({preventScroll:true});
     if (list.children[active]) revealOption(list.children[active]);
   }
 
@@ -124,37 +133,34 @@ export function enhanceSearchableSelect(select) {
     if (!option) return;
     const changed = select.value !== option.value;
     select.value = option.value;
-    close();
+    close(true);
     if (!changed) return;
     select.dispatchEvent(new Event('input', {bubbles:true}));
     select.dispatchEvent(new Event('change', {bubbles:true}));
   }
 
-  input.addEventListener('focus', open);
-  input.addEventListener('click', open);
-  input.addEventListener('blur', close);
+  trigger.addEventListener('click', () => {
+    if (panel.hidden) open();
+    else close(true);
+  });
+  trigger.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    if (panel.hidden) open();
+  });
+  dropdown.addEventListener('focusout', event => {
+    if (!dropdown.contains(event.relatedTarget)) close();
+  });
   input.addEventListener('input', event => {
     event.stopPropagation();
-    if (panel.hidden) {
-      const typed = input.value;
-      open();
-      input.value = typed;
-    }
     render(input.value);
   });
   input.addEventListener('keydown', event => {
     if (!menuKeys.includes(event.key) || event.isComposing) return;
-    if (event.key === 'Escape') {
-      if (!panel.hidden) {
-        event.stopPropagation();
-        event.preventDefault();
-        close();
-      }
-      return;
-    }
     event.preventDefault();
-    if (panel.hidden) {
-      open();
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      close(true);
       return;
     }
     if (event.key === 'Enter') {
@@ -176,6 +182,7 @@ export function enhanceSearchableSelect(select) {
   });
 
   function sync() {
+    trigger.disabled = select.disabled;
     input.disabled = select.disabled;
     close();
   }

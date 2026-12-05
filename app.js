@@ -1,5 +1,5 @@
-import { enhanceSearchableSelect, refreshSearchableSelect } from './searchable-select.js';
-import { icon } from './icons.js';
+import { enhanceSearchableSelect, refreshSearchableSelect } from './searchable-select.js?v=filter-search-2';
+import { icon } from './icons.js?v=filter-search-2';
 import { mapPoint } from './regions.js';
 import { official, careerOf, languageOf, selectionOf, skdThreshold, allowanceOf } from './analysis.js';
 
