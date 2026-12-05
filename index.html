@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Cari dan bandingkan formasi CPNS 2026 yang menerima S-1 Ilmu Komputer.">
+  <title>Formasi Ilkom · CPNS 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ke konten</a>
+  <header class="mast"><div class="wrap header">
+    <a class="brand" href="#formasi">Formasi<span>Ilkom</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#formasi">Jelajah</a><a href="#pelamar">Pelamar</a><a href="#dokumen">Dokumen</a><a href="#jadwal">Jadwal</a>
+    </nav>
+    <a class="portal" href="https://sscasn.bkn.go.id/daftar-formasi/">Portal SSCASN</a>
+  </div></header>
+  <main class="wrap" id="main">
+    <section id="formasi" data-view>
+      <div class="intro"><h1>Formasi CPNS <em>2026</em></h1><p>Jelajahi jabatan yang menerima <strong>S-1 Ilmu Komputer</strong> dan bandingkan kuota, penghasilan, syarat, serta jenjang karier.</p><p class="source" id="source">Memuat katalog formasi…</p></div>
+      <div class="workbench">
+        <aside class="filters" aria-label="Filter formasi">
+          <button class="mobile-filter outline" type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">Tampilkan filter</button>
+          <form id="filters">
+            <div class="filter-head"><h2>Filter formasi</h2><button class="text-button" type="reset">Reset</button></div>
+            <label class="field">Jalur formasi<select name="jalur" id="jalur"><option value="">Semua jalur</option></select></label>
+            <label class="field">Instansi<select name="instansi" id="instansi"><option value="">Semua instansi</option></select></label>
+            <label class="field">Provinsi<select name="provinsi" id="provinsi"><option value="">Semua provinsi</option></select></label>
+            <label class="field">Kabupaten / kota<select name="kota" id="kota"><option value="">Semua kabupaten / kota</option></select></label>
+            <fieldset><legend>Filter cepat</legend>
+              <label class="check"><input type="checkbox" name="underTenDegrees"> Kurang dari 10 jurusan</label>
+              <label class="check"><input type="checkbox" name="long"> Anti mentok · jenjang terverifikasi</label>
+              <label class="check"><input type="checkbox" name="nonLang"> Syarat bahasa tidak tercantum</label>
+              <label class="check"><input type="checkbox" name="catOnly"> SKB CAT saja terkonfirmasi</label>
+            </fieldset>
+            <details class="advanced"><summary>Filter lanjutan</summary>
+              <label class="field">Kuota per formasi<select name="kuota"><option value="">Berapa pun</option><option value="one">Tepat 1 kursi</option><option>2</option><option>5</option><option>10</option><option>25</option><option>100</option></select></label>
+              <label class="field">Penghasilan minimum<select name="gaji"><option value="">Berapa pun</option><option value="5000000">Rp5 juta</option><option value="7000000">Rp7 juta</option><option value="9000000">Rp9 juta</option></select></label>
+              <label class="field">Syarat bahasa<select name="bahasa"><option value="">Semua</option><option value="admin">Saat administrasi</option><option value="post">Setelah SKD</option><option value="optional">Tercantum sebagai opsional</option><option value="none">Tidak tercantum</option></select></label>
+              <label class="field">Tipe SKB<select name="skb"><option value="">Semua</option><option value="cat">CAT saja</option><option value="extra">CAT dan tambahan</option><option value="unknown">Perlu cek pengumuman</option></select></label>
+              <label class="field">Jenjang karier<select name="karier"><option value="">Semua</option><option value="principal">Sampai ahli utama terverifikasi</option><option value="middle">Sampai ahli madya terverifikasi</option><option value="functional">Jabatan fungsional</option><option value="implementer">Pelaksana atau perlu verifikasi</option></select></label>
+              <label class="field">Usia saya<input type="number" name="usia" min="18" max="100" placeholder="Contoh 28"></label>
+              <label class="field">Maksimum jumlah jurusan<input type="number" name="jurusan" min="1" placeholder="Contoh 5"></label>
+            </details>
+          </form>
+        </aside>
+        <div class="results">
+          <div class="searchbar"><label class="field">Cari jabatan, unit, atau kata kunci<input id="search" type="search" placeholder="Contoh Sandiman atau Pranata Komputer"></label><label class="field">Urutkan<select id="sort"><option value="quota">Kuota terbesar</option><option value="salary">Penghasilan minimum tertinggi</option><option value="degrees">Jurusan paling sedikit</option><option value="title">Nama jabatan</option></select></label></div>
+          <div class="results-head"><h2 id="count" aria-live="polite">Memuat hasil…</h2><button type="button" id="compare-toggle" class="outline">Bandingkan (0)</button></div>
+          <div id="results"></div>
+          <button class="outline more" id="more" hidden>Muat lebih banyak</button>
+        </div>
+      </div>
+    </section>
+    <section id="pelamar" data-view hidden></section>
+    <section id="dokumen" data-view hidden></section>
+    <section id="jadwal" data-view hidden></section>
+  </main>
+  <footer class="wrap footer">CPNS 2026 · S-1 Ilmu Komputer <a href="https://sscasn.bkn.go.id/">SSCASN BKN</a></footer>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><button type="button" class="outline close">Tutup</button></div><div id="detail-content"></div></dialog>
+</body>
+</html>
