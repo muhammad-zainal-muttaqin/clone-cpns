@@ -10,7 +10,7 @@ Dari folder `clone-cpns`:
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Buka http://127.0.0.1:8765/. Aplikasi memakai HTML, CSS, JavaScript dan JSON lokal. Filter terakhir dan empat pilihan perbandingan tersimpan di browser.
+Buka http://127.0.0.1:8765/. Aplikasi memakai HTML, CSS, JavaScript dan JSON lokal. Filter terakhir, profil yang disimpan, mode tampilan, dan maksimal empat pilihan perbandingan tersimpan di browser. Direktori wilayah dan peta bisa langsung menyaring provinsi, dan tombol CSV mengunduh hasil sesuai filter aktif.
 
 ## Memperbarui data
 
@@ -25,3 +25,5 @@ Skrip membaca manifest, semua bagian katalog publik, status, dan statistik pelam
 - `referensi.json` memuat indeks dokumen publik dari LangitCASN dan jadwal 27 tahap. Jadwal dicocokkan dengan pengumuman resmi Kejaksaan RI, bagian IV, yang mengutip surat BKN No. 7758/B-KS.04.01/SD/K/2026.
 - `analysis.js` memuat aturan bahasa, jenjang dan SKB yang dikurasi. Periksa tautan sumber pada detail. Jenjang tertinggi, SKB tambahan dan ketentuan pasca-SKD memerlukan dokumen khusus jabatan atau instansi. Jika masih belum terpetakan, detail menampilkan status dan tautan yang relevan.
 - Rasio submit per kursi memakai total tingkat instansi. Situs tidak mengubah rasio itu menjadi jumlah pelamar per jabatan atau persentase peluang lolos.
+
+Logo instansi berasal dari aset publik [SSCASN BKN](https://sscasn.bkn.go.id/daftar-formasi/). Siluet peta memakai geometri [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) dan titik wilayah ditampilkan sebagai penunjuk, bukan batas administratif. Font Barlow Semi Condensed disertakan dengan lisensi OFL.

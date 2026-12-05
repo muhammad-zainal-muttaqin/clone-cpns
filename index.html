@@ -11,31 +11,39 @@
 <body>
   <a class="skip" href="#main">Ke konten</a>
   <header class="mast"><div class="wrap header">
-    <a class="brand" href="#formasi">Formasi<span>Ilkom</span></a>
+    <a class="brand" href="#formasi"><span class="brand-mark" data-icon="brand"></span><span>Formasi<strong>Ilkom</strong></span></a>
     <nav aria-label="Navigasi utama">
-      <a href="#formasi">Jelajah</a><a href="#pelamar">Pelamar</a><a href="#dokumen">Dokumen</a><a href="#jadwal">Jadwal</a>
+      <a href="#formasi"><span data-icon="compass"></span>Jelajah</a><a href="#pelamar"><span data-icon="chart"></span>Pelamar</a><a href="#dokumen"><span data-icon="file"></span>Dokumen</a><a href="#jadwal"><span data-icon="calendar"></span>Jadwal</a>
     </nav>
-    <a class="portal" href="https://sscasn.bkn.go.id/daftar-formasi/">Portal SSCASN</a>
+    <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Mode malam" aria-pressed="false"><span data-icon="moon"></span></button>
+    <a class="portal" href="https://sscasn.bkn.go.id/daftar-formasi/"><span data-icon="external"></span><span>Portal SSCASN</span></a>
   </div></header>
   <main class="wrap" id="main">
     <section id="formasi" data-view>
-      <div class="intro"><h1>Formasi CPNS <em>2026</em></h1><p>Jelajahi jabatan yang menerima <strong>S-1 Ilmu Komputer</strong> dan bandingkan kuota, penghasilan, syarat, serta jenjang karier.</p><p class="source" id="source">Memuat katalog formasi…</p></div>
+      <div class="intro hero">
+        <div class="hero-content"><h1>Jelajah Formasi <em>CPNS 2026</em></h1>
+        <p>Khusus <strong>S-1 Ilmu Komputer</strong>. Bandingkan penempatan, penghasilan, dan syarat seleksi.</p>
+        <p class="source" id="source">Memuat katalog formasi…</p></div>
+        <img class="hero-map" src="assets/indonesia.svg" width="576" height="224" alt="">
+      </div>
       <div class="workbench">
         <aside class="filters" aria-label="Filter formasi">
-          <button class="mobile-filter outline" type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false">Tampilkan filter</button>
+          <button class="mobile-filter outline" type="button" id="filter-toggle" aria-controls="filters" aria-expanded="false"><span data-icon="filter"></span> Tampilkan filter</button>
           <form id="filters">
-            <div class="filter-head"><h2>Filter formasi</h2><button class="text-button" type="reset">Reset</button></div>
+            <div class="filter-head"><h2><span data-icon="filter"></span> Filter formasi</h2><button class="text-button" type="reset">Reset</button></div>
+            <div class="degree-lock"><span data-icon="cap"></span><div><small>Program studi</small><strong>S-1 Ilmu Komputer</strong></div></div>
             <label class="field">Jalur formasi<select name="jalur" id="jalur"><option value="">Semua jalur</option></select></label>
             <label class="field">Instansi<select name="instansi" id="instansi"><option value="">Semua instansi</option></select></label>
             <label class="field">Provinsi<select name="provinsi" id="provinsi"><option value="">Semua provinsi</option></select></label>
             <label class="field">Kabupaten / kota<select name="kota" id="kota"><option value="">Semua kabupaten / kota</option></select></label>
             <fieldset><legend>Filter cepat</legend>
-              <label class="check"><input type="checkbox" name="underTenDegrees"> Kurang dari 10 jurusan</label>
-              <label class="check"><input type="checkbox" name="long"> Anti mentok · jenjang terverifikasi</label>
-              <label class="check"><input type="checkbox" name="nonLang"> Syarat bahasa tidak tercantum</label>
-              <label class="check"><input type="checkbox" name="catOnly"> SKB CAT saja terkonfirmasi</label>
+              <label class="check"><input type="checkbox" name="underTenDegrees"><span data-icon="cap"></span> Kurang dari 10 jurusan</label>
+              <label class="check"><input type="checkbox" name="long"><span data-icon="trend"></span> Anti mentok · jenjang terverifikasi</label>
+              <label class="check"><input type="checkbox" name="nonLang"><span data-icon="speech"></span> Syarat bahasa tidak tercantum</label>
+              <label class="check"><input type="checkbox" name="catOnly"><span data-icon="screen"></span> SKB CAT saja terkonfirmasi</label>
             </fieldset>
             <details class="advanced"><summary>Filter lanjutan</summary>
+              <label class="field">Kuota dibanding jumlah jurusan<select name="balance"><option value="">Semua</option><option value="wide">Kuota ≥ jumlah jurusan</option><option value="medium">Kuota ≥ separuh dan &lt; jumlah jurusan</option><option value="tight">Kuota &lt; separuh jumlah jurusan</option></select></label>
               <label class="field">Kuota per formasi<select name="kuota"><option value="">Berapa pun</option><option value="one">Tepat 1 kursi</option><option>2</option><option>5</option><option>10</option><option>25</option><option>100</option></select></label>
               <label class="field">Penghasilan minimum<select name="gaji"><option value="">Berapa pun</option><option value="5000000">Rp5 juta</option><option value="7000000">Rp7 juta</option><option value="9000000">Rp9 juta</option></select></label>
               <label class="field">Syarat bahasa<select name="bahasa"><option value="">Semua</option><option value="admin">Saat administrasi</option><option value="post">Setelah SKD</option><option value="optional">Tercantum sebagai opsional</option><option value="none">Tidak tercantum</option></select></label>
@@ -44,11 +52,22 @@
               <label class="field">Usia saya<input type="number" name="usia" min="18" max="100" placeholder="Contoh 28"></label>
               <label class="field">Maksimum jumlah jurusan<input type="number" name="jurusan" min="1" placeholder="Contoh 5"></label>
             </details>
+            <div class="profile-actions">
+              <button type="button" class="outline" id="save-profile"><span data-icon="save"></span> Simpan profil</button>
+              <button type="button" class="text-button" id="apply-profile" hidden>Terapkan</button>
+              <button type="button" class="text-button" id="clear-profile" hidden>Lupakan</button>
+              <span class="muted" id="profile-status" role="status"></span>
+            </div>
           </form>
         </aside>
         <div class="results">
-          <div class="searchbar"><label class="field">Cari jabatan, unit, atau kata kunci<input id="search" type="search" placeholder="Contoh Sandiman atau Pranata Komputer"></label><label class="field">Urutkan<select id="sort"><option value="quota">Kuota terbesar</option><option value="salary">Penghasilan minimum tertinggi</option><option value="degrees">Jurusan paling sedikit</option><option value="title">Nama jabatan</option></select></label></div>
-          <div class="results-head"><h2 id="count" aria-live="polite">Memuat hasil…</h2><button type="button" id="compare-toggle" class="outline">Bandingkan (0)</button></div>
+          <details class="region-panel" id="region-panel"><summary><span data-icon="pin"></span> Peta dan wilayah penempatan</summary>
+            <div id="region-map" class="region-map" role="group" aria-label="Peta penempatan Indonesia"></div>
+            <div class="region-toolbar"><button type="button" class="text-button" id="clear-region">Semua wilayah</button><span class="muted" id="region-selected" role="status"></span></div>
+            <div class="regions" id="regions" aria-label="Daftar wilayah"></div>
+          </details>
+          <div class="searchbar"><label class="field">Cari jabatan, unit, atau kata kunci<span class="search-input"><span data-icon="search"></span><input id="search" type="search" placeholder="Contoh Sandiman atau Pranata Komputer"></span></label><label class="field">Urutkan<select id="sort"><option value="quota">Kuota terbesar</option><option value="salary">Penghasilan minimum tertinggi</option><option value="degrees">Jurusan paling sedikit</option><option value="balance">Kuota per jurusan terbesar</option><option value="title">Nama jabatan</option></select></label></div>
+          <div class="results-head"><h2 id="count" aria-live="polite">Memuat hasil…</h2><div class="result-tools"><button type="button" class="outline" id="export-results"><span data-icon="download"></span> CSV</button><button type="button" id="compare-toggle" class="outline">Bandingkan (0)</button></div></div>
           <div id="results"></div>
           <button class="outline more" id="more" hidden>Muat lebih banyak</button>
         </div>
@@ -58,7 +77,9 @@
     <section id="dokumen" data-view hidden></section>
     <section id="jadwal" data-view hidden></section>
   </main>
+  <div class="compare-tray" id="compare-tray" hidden><span id="compare-status"></span><button class="primary" type="button" id="compare-open"><span data-icon="compare"></span> Bandingkan</button></div>
+  <span class="sr-only" id="selection-status" role="status"></span>
   <footer class="wrap footer">CPNS 2026 · S-1 Ilmu Komputer <a href="https://sscasn.bkn.go.id/">SSCASN BKN</a></footer>
-  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><button type="button" class="outline close">Tutup</button></div><div id="detail-content"></div></dialog>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><button type="button" class="outline close"><span data-icon="close"></span> Tutup</button></div><div id="detail-content"></div></dialog>
 </body>
 </html>
