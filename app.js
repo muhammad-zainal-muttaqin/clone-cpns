@@ -83,7 +83,7 @@ function currentFilters() {
 
 function applyFilters(profile) {
   for (const field of form.elements) {
-    if (field.type === 'checkbox') field.checked = false;
+    if (field.type === 'checkbox' || field.type === 'radio') field.checked = field.defaultChecked;
     if (field.type === 'number' || field.tagName === 'SELECT') field.value = '';
   }
   options($('#jalur'), records.map(r => r.jenis_formasi), 'Semua jalur', profile.jalur ?? 'UMUM');
@@ -94,7 +94,8 @@ function applyFilters(profile) {
   cityOptions(profile.kota);
   for (const field of form.elements) {
     if (!field.name || !(field.name in profile) || ['jalur','instansi','provinsi','kota'].includes(field.name)) continue;
-    if (field.type === 'checkbox') field.checked = Boolean(profile[field.name]);
+    if (field.type === 'radio') field.checked = field.value === String(profile[field.name]);
+    else if (field.type === 'checkbox') field.checked = Boolean(profile[field.name]);
     else field.value = profile[field.name];
   }
   $('#search').value = profile.search || '';
@@ -173,6 +174,7 @@ function matches(record, filters, query) {
   if (filters.kuota === 'one' && record.jumlah !== 1) return false;
   if (+filters.kuota && record.jumlah < +filters.kuota) return false;
   if (+filters.gaji && !(record.penghasilan_min >= +filters.gaji)) return false;
+  if (+filters.gajiMaks && !(record.penghasilan_max > 0 && record.penghasilan_max <= +filters.gajiMaks)) return false;
   if (+filters.usia && !(record.usia_min <= +filters.usia && record.usia_max >= +filters.usia)) return false;
   if (filters.balance && filters.balance !== record.balance) return false;
   if (filters.underTenDegrees && record.pendidikan_list.length >= 10) return false;

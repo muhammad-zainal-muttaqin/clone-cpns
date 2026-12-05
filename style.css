@@ -160,3 +160,12 @@ th{background:var(--soft);font-size:.875rem}tbody tr:last-child td{border-bottom
 @media(max-width:800px){.document-layout{grid-template-columns:1fr}#doc-preview{grid-row:1}}
 .schedule-status{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .schedule-status>.icon{font-size:1.55rem;color:var(--accent)}
+.numeric-filter{margin-top:12px}
+.numeric-filter legend .icon{color:var(--accent)}
+.filter-options{display:flex;flex-wrap:wrap;gap:5px}
+.filter-options label{display:inline-grid;cursor:pointer;font-size:.8rem;font-weight:620}
+.filter-options input{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.filter-options span{padding:5px 7px;background:var(--surface);border:1px solid var(--line);border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.filter-options label:hover span{border-color:var(--accent)}
+.filter-options input:checked+span{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+.filter-options input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}

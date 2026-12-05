@@ -42,10 +42,39 @@
               <label class="check"><input type="checkbox" name="nonLang"><span data-icon="speech"></span> Syarat bahasa tidak tercantum</label>
               <label class="check"><input type="checkbox" name="catOnly"><span data-icon="screen"></span> SKB CAT saja terkonfirmasi</label>
             </fieldset>
+            <fieldset class="numeric-filter">
+              <legend><span data-icon="briefcase"></span> Kuota per formasi</legend>
+              <div class="filter-options">
+                <label><input type="radio" name="kuota" value="" checked><span>Semua</span></label>
+                <label><input type="radio" name="kuota" value="one"><span>= 1 kursi</span></label>
+                <label><input type="radio" name="kuota" value="2"><span>≥ 2 kursi</span></label>
+                <label><input type="radio" name="kuota" value="5"><span>≥ 5 kursi</span></label>
+                <label><input type="radio" name="kuota" value="10"><span>≥ 10 kursi</span></label>
+                <label><input type="radio" name="kuota" value="25"><span>≥ 25 kursi</span></label>
+                <label><input type="radio" name="kuota" value="100"><span>≥ 100 kursi</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="numeric-filter">
+              <legend><span data-icon="money"></span> Batas bawah penghasilan</legend>
+              <div class="filter-options">
+                <label><input type="radio" name="gaji" value="" checked><span>Semua</span></label>
+                <label><input type="radio" name="gaji" value="5000000"><span>≥ Rp5 jt</span></label>
+                <label><input type="radio" name="gaji" value="7000000"><span>≥ Rp7 jt</span></label>
+                <label><input type="radio" name="gaji" value="9000000"><span>≥ Rp9 jt</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="numeric-filter">
+              <legend><span data-icon="money"></span> Batas atas penghasilan</legend>
+              <div class="filter-options">
+                <label><input type="radio" name="gajiMaks" value="" checked><span>Semua</span></label>
+                <label><input type="radio" name="gajiMaks" value="5000000"><span>≤ Rp5 jt</span></label>
+                <label><input type="radio" name="gajiMaks" value="7000000"><span>≤ Rp7 jt</span></label>
+                <label><input type="radio" name="gajiMaks" value="9000000"><span>≤ Rp9 jt</span></label>
+                <label><input type="radio" name="gajiMaks" value="12000000"><span>≤ Rp12 jt</span></label>
+              </div>
+            </fieldset>
             <details class="advanced"><summary>Filter lanjutan</summary>
               <label class="field">Kuota dibanding jumlah jurusan<select name="balance"><option value="">Semua</option><option value="wide">Kuota ≥ jumlah jurusan</option><option value="medium">Kuota ≥ separuh dan &lt; jumlah jurusan</option><option value="tight">Kuota &lt; separuh jumlah jurusan</option></select></label>
-              <label class="field">Kuota per formasi<select name="kuota"><option value="">Berapa pun</option><option value="one">Tepat 1 kursi</option><option>2</option><option>5</option><option>10</option><option>25</option><option>100</option></select></label>
-              <label class="field">Penghasilan minimum<select name="gaji"><option value="">Berapa pun</option><option value="5000000">Rp5 juta</option><option value="7000000">Rp7 juta</option><option value="9000000">Rp9 juta</option></select></label>
               <label class="field">Syarat bahasa<select name="bahasa"><option value="">Semua</option><option value="admin">Saat administrasi</option><option value="post">Setelah SKD</option><option value="optional">Tercantum sebagai opsional</option><option value="none">Tidak tercantum</option></select></label>
               <label class="field">Tipe SKB<select name="skb"><option value="">Semua</option><option value="cat">CAT saja</option><option value="extra">CAT dan tambahan</option><option value="unknown">Perlu cek pengumuman</option></select></label>
               <label class="field">Jenjang karier<select name="karier"><option value="">Semua</option><option value="principal">Sampai ahli utama terverifikasi</option><option value="middle">Sampai ahli madya terverifikasi</option><option value="functional">Jabatan fungsional</option><option value="implementer">Pelaksana atau perlu verifikasi</option></select></label>
